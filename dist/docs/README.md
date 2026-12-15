@@ -32,7 +32,7 @@ Regression tests are not scientific validation for every scenario.
 
 ## Desktop package
 
-The available package is ADE Simulator 0.1.20 for Windows x64.
+The available package is ADE Simulator 0.1.21 for Windows x64.
 It includes runtime dependencies and assets, requires administrator permission to install,
 and is unsigned. SHA256SUMS.txt accompanies the installer.
 
@@ -46,7 +46,7 @@ Choose **Download** to save a portable `.adeproject` backup containing the lates
 The SVG trash button asks for confirmation before permanently deleting a project and its saved revisions on this device. Downloaded backups are kept. Browser storage remains local to the browser and site; use download/import to transfer projects between devices.
 
 
-Version 0.1.20 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
+Version 0.1.21 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
 
 
 ## System projects
@@ -97,3 +97,7 @@ Flow uses selected length cubed per selected time (or PV per selected time when 
 General > Use pore volumes now controls plot/scenario time units independently of Transport > Enter pumping rate in pore volumes per time. Leave the Transport option unchecked for mL/h (cm^3/h). Old parameter files preserve their original flow basis on import; review the rate if the old PV checkbox was used only to change the graph.
 
 Set Discretization > Effluent vessel volume to 0 for the direct column outlet. A positive volume models effluent-vessel mixing and delays the prediction. For the NaNO3 example at 4.956 mL/h, 0.5 mg/L occurs at about 1.00002 PV at the column outlet, or 1.05607 PV with the specified 0.42 mL vessel. Corrected import files are provided in `examples/NaNO3-column-outlet.ini` and `examples/NaNO3-with-vessel.ini` in the website distribution.
+
+## Optional inlet and outlet tubing
+
+In **Project settings > Tubing**, enable either connection independently and enter its internal diameter, length and optional axial dispersion coefficient. The shared desktop/web solver follows pump -> inlet tube -> column -> outlet tube -> mixing vessel. Both tubes default off for compatibility. The settings show liquid volumes and nominal transit times. Zero vessel volume bypasses mixing but retains enabled tubes. See [the tubing guide](tubing.md) for assumptions and numerical convergence, and [the NaNO3 tubing example](../examples/NaNO3-with-tubes.ini).
