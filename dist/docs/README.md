@@ -32,7 +32,7 @@ Regression tests are not scientific validation for every scenario.
 
 ## Desktop package
 
-The available package is ADE Simulator 0.1.21 for Windows x64.
+The available package is ADE Simulator 0.1.22 for Windows x64.
 It includes runtime dependencies and assets, requires administrator permission to install,
 and is unsigned. SHA256SUMS.txt accompanies the installer.
 
@@ -46,7 +46,7 @@ Choose **Download** to save a portable `.adeproject` backup containing the lates
 The SVG trash button asks for confirmation before permanently deleting a project and its saved revisions on this device. Downloaded backups are kept. Browser storage remains local to the browser and site; use download/import to transfer projects between devices.
 
 
-Version 0.1.21 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
+Version 0.1.22 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
 
 
 ## System projects
@@ -101,3 +101,7 @@ Set Discretization > Effluent vessel volume to 0 for the direct column outlet. A
 ## Optional inlet and outlet tubing
 
 In **Project settings > Tubing**, enable either connection independently and enter its internal diameter, length and optional axial dispersion coefficient. The shared desktop/web solver follows pump -> inlet tube -> column -> outlet tube -> mixing vessel. Both tubes default off for compatibility. The settings show liquid volumes and nominal transit times. Zero vessel volume bypasses mixing but retains enabled tubes. See [the tubing guide](tubing.md) for assumptions and numerical convergence, and [the NaNO3 tubing example](../examples/NaNO3-with-tubes.ini).
+
+## Numerical diffusion in Info
+
+The logs window's **Info** tab shows numerical diffusion `Dnm = v^2 * dt / 2`, diffusion coefficient with and without Dnm, and the corresponding Peclet numbers. Velocity is the column mobile-water velocity. Diffusion coefficients use your selected length-squared/time units. This is a diagnostic estimate, not an extra term in the solver. Rerun older saved results to populate the new fields.
