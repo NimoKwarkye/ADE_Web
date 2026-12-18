@@ -12,7 +12,7 @@ Crank-Nicolson applies the trapezoidal rule in time to transport, mobile/immobil
 
 For a smooth solution with fixed coefficients, temporal error is second order. Upwind spatial error remains first order. Abrupt pulses, coefficient switches and flow interruptions limit the observed order unless their timing is resolved. Crank-Nicolson is not positivity preserving for arbitrary time steps: sharp fronts can oscillate. Reduce the time step for such fronts or stiff reaction rates. A reactive Newton solve that cannot converge reports an error instead of silently clipping a materially negative solution.
 
-## Classical analytical ADE
+## Basic analytical ADE
 
 The analytical reference is the **Ogata-Banks** solution of
 
@@ -41,6 +41,18 @@ The classical reference is semi-infinite with a prescribed inlet concentration. 
 
 Finite-column mass-balance diagnostics do not apply to this analytical reference and are marked N/A in Info. Analytical results still include concentration profiles and breakthrough curves. The time step sets output sampling, and the space step sets profile sampling only.
 
+## Analytical ADE with apparatus
+
+This separate option preserves the basic analytical reference and adds the existing apparatus settings in series: pump -> inlet tube -> column -> outlet tube -> well-mixed effluent bottle. Enable either tube independently in **Tubing**; a zero bottle volume bypasses mixing. With both tubes off and bottle volume zero, results match the basic analytical solver exactly.
+
+The column retains the Ogata-Banks response. Each tube uses its own length, cross-sectional area and axial dispersion coefficient, with velocity `Q / tube area`; column molecular diffusion is not added to the independently specified tube coefficient. A zero-dispersion tube produces an exact delay `tube volume / Q`. The initially clean, constant-volume bottle obeys `V dC/dt = Q (Cin - C)` with response `1 - exp(-Q t/V)` to a unit step. Bottle volume and flow use the same canonical mL and mL/hour units as the numerical solvers.
+
+Dispersive/mixing responses are combined by causal convolution, so this complete apparatus model is **semi-analytical**. Integrated residence-time bin masses and zero-padded FFT convolution use an internal spacing of one quarter of the selected time step; requested observation times are interpolated. Pure plug-flow delays and the plug-flow/bottle response are evaluated exactly. Concentration steps/pulses retain their exact event times through superposition. No kernel tail is renormalized. Reduce the time step and compare results to establish convergence, especially for narrow peaks. The analytical tube model does not use tube cell counts. Column profiles include the inlet tube response and update at a bounded cadence and at completion; downstream tubing and the bottle affect the detector curve only.
+
+Constant **positive flow**, conservative chemistry and fully mobile water are required. Both analytical options reject flow interruptions and scenarios that change anything other than inlet concentration. The new option participates in calibration, sweeps, batches, saved projects and solver comparisons. The same semi-infinite boundary caveat applies to each dispersive segment. It is not an exact solution of the numerical solver's finite-domain boundary problem.
+
+Info continues to report column physical diffusion and Peclet number. The leading column temporal `Dnm` is zero, but numerical convolution and interpolation errors remain. Finite-column mass-balance diagnostics remain N/A.
+
 ## Comparing solutions
 
 Open **Graph > Solver comparison**, then **Run solver comparison**. Each solver receives an isolated copy of the current model. Main simulation results and parameters are retained. Compatible curves and observed data share the selected time/PV and concentration units. A message explains each unavailable solver. Changing physical settings marks the comparison stale and hides its curves until rerun. Display-unit changes simply rescale them. Comparisons are session results; rerun after reopening a project. Ordinary selected-solver results remain saved with the project.
@@ -54,4 +66,5 @@ Regression tests check first/second-order temporal convergence against an indepe
 ## References
 
 - [Ogata and Banks (1961), USGS Professional Paper 411-A](https://pubs.usgs.gov/publication/pp411A), the classical ADE solution.
+- [US EPA EPANET tank-mixing documentation](https://github.com/USEPA/EPANET/blob/main/manual/quality.md), the complete-mixing assumption.
 - [NIST FiPy diffusion example](https://pages.nist.gov/fipy/en/stable/generated/examples.diffusion.mesh1D.html), explicit, implicit and Crank-Nicolson time integration.
