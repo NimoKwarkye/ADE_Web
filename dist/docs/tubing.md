@@ -39,3 +39,6 @@ For developed laminar flow in a straight circular tube, the long-time Taylor-Ari
 ## Example
 
 [NaNO3 with inlet and outlet tubes](../examples/NaNO3-with-tubes.ini) uses the earlier 4.956 mL/h case with a 20 cm long, 0.1 cm internal-diameter tube on each side and the 0.42 mL vessel. Each tube holds about 0.15708 mL and adds about 1.90 minutes of mean transit time. The tube dispersions are zero for an initial advection-only comparison; actual experimental tubing may broaden the signal further. Import through **Tools > Load Model Parameters**, then replace the example dimensions with your measured dimensions.
+
+
+Crank-Nicolson is also available in Discretization. It couples tubes, column and vessel with trapezoidal time integration; the leading backward-Euler temporal diffusion estimate does not apply to it. The basic analytical ADE reference intentionally excludes tubing and vessel mixing. See [solver selection](solvers.md).

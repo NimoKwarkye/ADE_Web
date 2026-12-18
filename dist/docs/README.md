@@ -32,7 +32,7 @@ Regression tests are not scientific validation for every scenario.
 
 ## Desktop package
 
-The available package is ADE Simulator 0.1.22 for Windows x64.
+The available package is ADE Simulator 0.1.23 for Windows x64.
 It includes runtime dependencies and assets, requires administrator permission to install,
 and is unsigned. SHA256SUMS.txt accompanies the installer.
 
@@ -46,7 +46,7 @@ Choose **Download** to save a portable `.adeproject` backup containing the lates
 The SVG trash button asks for confirmation before permanently deleting a project and its saved revisions on this device. Downloaded backups are kept. Browser storage remains local to the browser and site; use download/import to transfer projects between devices.
 
 
-Version 0.1.22 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
+Version 0.1.23 fixes reopening and downloading saved results with extremely small, finite concentrations. Existing project files remain compatible; the fix preserves these values without rounding them to zero. Description dialogs retain a stable width while fitting their height to content.
 
 
 ## System projects
@@ -105,3 +105,10 @@ In **Project settings > Tubing**, enable either connection independently and ent
 ## Numerical diffusion in Info
 
 The logs window's **Info** tab shows numerical diffusion `Dnm = v^2 * dt / 2`, diffusion coefficient with and without Dnm, and the corresponding Peclet numbers. Velocity is the column mobile-water velocity. Diffusion coefficients use your selected length-squared/time units. This is a diagnostic estimate, not an extra term in the solver. Rerun older saved results to populate the new fields.
+
+
+## Solver selection and comparison
+
+Choose **Project settings > Discretization > Solver**: Implicit Euler, Crank-Nicolson, or the classical analytical ADE (Ogata-Banks) reference. **Graph > Solver comparison** overlays compatible solver curves and observations without replacing the main simulation. Crank-Nicolson supports reactions, tubes, vessel mixing, scenarios and interruptions. The analytical reference excludes reactions, interruptions, immobile regions, tubes and vessel mixing; concentration pulses are supported. See [the solver guide](solvers.md), including the boundary-condition differences important for validation.
+
+Info identifies the solver used for saved results. The leading temporal Dnm estimate is zero for Crank-Nicolson and the analytical reference; spatial numerical error remains in Crank-Nicolson.
